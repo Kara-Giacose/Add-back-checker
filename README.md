@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36875711/README.md)
 # Add-Back Checker
 
 When a company is for sale, the seller often shows "adjusted" earnings with certain costs added back because they are "one-time." Buyers pay a multiple of earnings, so at 10 times, a bad $1M add-back means overpaying by $10M.
