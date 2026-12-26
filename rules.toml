@@ -1,0 +1,98 @@
+# The phrases the checker looks for. Edit this file to teach it new wording; no Python needed.
+# Each signal answers one of the four questions in decide.py.
+# `match` and `unless` are case-insensitive regular expressions, tested one sentence at a time.
+
+[not_yet]
+meaning = "Describes something that hasn't happened yet"
+match = [
+  '\bhad (it|this|they|these)\b.*\bwould have\b',
+  '\bwould have been\b.{0,40}\bhigher\b',
+  '\bannuali[sz]ed? (the )?(effect|impact|benefit)',
+  '\b(expected|projected|anticipated|estimated|planned) (annual(ized)? )?(savings|synerg|benefit|reduction)',
+  '\b(will|would|expects? to|plans? to|intends? to) (save|reduce|eliminate|consolidate|begin|launch|open)\b',
+  '\bas if\b.*\b(full year|in place|beginning of)',
+  '\brun[- ]rate\b', '\bhas not (yet )?(begun|started|been implemented)',
+]
+unless = ['\b(have|has|were|was) (already )?(been )?(fully )?realized\b']
+
+[continues]
+meaning = "Says the cost is still going on"
+match = [
+  '\bshould (continue|follow|remain|stay)\b',
+  '\b(we|company|management) budgets? for\b',
+  '\b(under ?way|in progress|not yet finished)\b',
+  '\b(each|every) (new|january|spring|summer|fall|winter)\b',
+  '\b(each|every) of the (last|past)\b',
+  '\b(continues?|continuing|continued) to (rely|use|incur|pay|require|need|engage|spend|offer|be)\b',
+  '\b(expects?|expected|anticipates?|likely) (to|that)\b.*\b(continue|similar|recur|remain)',
+  '\bongoing\b', '\b(each|every) (year|quarter|month|season)\b',
+  '\b(annually|on an annual basis|routinely|regularly)\b',
+  '\bin the (normal|ordinary) course\b',
+  '\bwill (continue|remain|recur)\b',
+]
+unless = ['\b(not|no longer|never|neither)\b.{0,40}\b(continu|recur|ongoing|expect|remain|incur)', '\bwithout ongoing\b', '\bno ongoing\b']
+
+[ended]
+meaning = "Says it is finished"
+match = [
+  '\b(is|are|was|were) (now )?(finished|complete|over|done)\b',
+  '\bwrapped up\b',
+  '\b(has|have) (expired|ended|finished|been retired)\b',
+  '\bfinal (bill|invoice|payment|installment)\b',
+  '\b(paid|settled|closed|resolved) in full\b', '\b(was|were|has been|have been|is) (fully )?(completed|concluded|closed|terminated|resolved|settled|dismissed)\b',
+  '\b(not|no) .{0,30}\b(expected to )?(recur|continue|further (cost|payment|obligation|claim))',
+  '\bfull release\b', '\bno longer\b', '\bone[- ]time event\b',
+]
+unless = ['\b(not|yet to) (yet )?(been )?(complete|resolve|settle|conclude|close)', '\bcannot be\b', '\bno assurance\b']
+
+[at_close]
+meaning = "Stops when the company is sold"
+match = [
+  '\bwhen (the )?(business|company|deal|sale|transaction) (is sold|closes)\b',
+  '\b(the day|once|after|until) (the )?(business|company|deal|sale|transaction) (is sold|closes)\b',
+  '\b(will )?(cease|end|terminate|stop|step down|resign|retire)s?\b.{0,40}\b(at|upon|on|following|after) (the )?(closing|close|sale|transaction)',
+  '\b(at|upon|following) (the )?(closing|sale)\b.{0,60}\b(cease|end|terminat|step down|retire|resign|not be (paid|incurred))',
+  '\bsolely (in connection with|for) (the|this) (proposed )?(sale|transaction)',
+]
+unless = ['\bwill not (cease|end|terminate)', '\b(remain|continue|stay)\b.{0,40}\b(after|following) (the )?(closing|sale)']
+
+[accounting]
+meaning = "A write-down or financing loss, not a cost of running the business"
+match = ['\bimpairments? of (goodwill|trademarks?|intangible)', '\bgoodwill impairment', '\b(loss on|early) (debt )?extinguishment', '\bextinguishment of debt\b']
+unless = []
+
+[documented]
+meaning = "Points to paperwork"
+match = [
+  '\b(bills?|account statements?|card statements?|bank statements?|payroll reports?|logs|canceled checks?|letter of intent)\b',
+  '\b(invoices?|receipts?|bank records?|payroll records?|engagement letters?|court (order|filing)|purchase orders?|contract|general ledger)\b',
+  '\b(settlement|transition|separation|employment|termination|lease|escrow|management services|advisory) agreement\b',
+  '\b(signed|executed)\b', '\bverified by\b',
+]
+unless = [
+  '\b(no|not|without|unavailable|lack)\b.{0,50}\b(invoice|receipt|record|agreement|support|contract|letter|document)',
+  '\b(invoice|receipt|record|agreement|support|contract|letter)s?\b.{0,40}\b(not|unavailable|missing|pending)\b',
+]
+
+[undocumented]
+meaning = "Admits the support is thin"
+match = [
+  "\\bmanagement('s|’s)? (estimate|judg|belief|allocation)", '\bmanagement (estimates|believes|allocated)\b',
+  '\b(not|no) .{0,40}\b(verified|audited|reviewed|supported|available|documentation|invoices?|itemi[sz]ed)\b',
+  '\bapproximat(e|ed|ion) based on\b',
+]
+unless = []
+
+[replacement]
+meaning = "Gives the cost of a replacement"
+match = ['\b(replacement|successor|market[- ](rate|based|salary|compensation)|comparable (role|position)|hire)\b.*\$\s?[\d,.]+']
+unless = []
+
+# Words sellers use interchangeably, so "relocation" in the table matches "moved" in the text.
+[same_as]
+groups = [
+  ["relocation", "moved", "move"], ["lawsuit", "litigation", "settlement", "arbitration", "dispute"],
+  ["severance", "restructuring", "layoffs", "reorganization"], ["owner", "founder", "shareholder", "chief executive"],
+  ["salary", "compensation", "pay", "payroll", "wages"], ["software", "system", "platform", "erp"],
+  ["repairs", "damage", "cleanup"], ["recruiting", "hiring"], ["savings", "synergies"], ["conversion", "migration", "implementation"],
+]

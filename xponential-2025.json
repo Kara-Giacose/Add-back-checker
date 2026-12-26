@@ -1,0 +1,268 @@
+{
+ "company": "Xponential Fitness",
+ "subject": "Xponential Fitness",
+ "document": "2025 annual report (Form 10-K)",
+ "url": "https://www.sec.gov/Archives/edgar/data/1802156/000180215626000016/xpof-20251231.htm",
+ "unit": 1000,
+ "years": [
+  "2023",
+  "2024",
+  "2025"
+ ],
+ "table_find": "presents a reconciliation of net income (loss), the most directly comparable",
+ "reported": [
+  48596,
+  -36899,
+  5655
+ ],
+ "adjusted": [
+  100321,
+  116217,
+  111778
+ ],
+ "items": [
+  {
+   "label": "Equity-based compensation",
+   "values": [
+    17997,
+    15465,
+    12908
+   ],
+   "passages": [
+    {
+     "where": "Notes to the financial statements",
+     "says": "Another $13.4M of stock awards is still to be expensed, over about two years on average.",
+     "find": "total unamortized compensation expense related to non-vested RSUs",
+     "signals": [
+      "continues",
+      "documented"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Payroll taxes on equity compensation",
+   "values": [
+    672,
+    436,
+    290
+   ],
+   "passages": [
+    {
+     "where": "How the company defines adjusted EBITDA",
+     "says": "Payroll taxes tied to stock awards, so they follow the awards.",
+     "find": "equity-based compensation and related employer payroll taxes",
+     "signals": []
+    }
+   ]
+  },
+  {
+   "label": "Acquisition and transaction items",
+   "values": [
+    -18464,
+    8886,
+    -6948
+   ],
+   "passages": [
+    {
+     "where": "How the company defines adjusted EBITDA",
+     "says": "Mostly changes in what is still owed for past acquisitions. In 2025 this was income, so the company took it out.",
+     "find": "change in contingent consideration and transaction bonuses",
+     "signals": []
+    }
+   ]
+  },
+  {
+   "label": "Litigation",
+   "values": [
+    6839,
+    32575,
+    30097
+   ],
+   "passages": [
+    {
+     "where": "Risk factors",
+     "says": "On the federal investigations, the company says it may keep running up significant legal costs.",
+     "find": "may continue to incur, significant expenses related to legal",
+     "signals": [
+      "continues"
+     ]
+    },
+    {
+     "where": "Contingencies note",
+     "says": "The franchisee lawsuit settled in December 2025 for $22.75M, paid in installments into 2028. The company counts only proceedings it considers outside ordinary business.",
+     "find": "This matter was settled on December 29, 2025",
+     "signals": [
+      "documented"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Financial transaction fees",
+   "values": [
+    9038,
+    620,
+    408
+   ],
+   "passages": [
+    {
+     "where": "How the company defines adjusted EBITDA",
+     "says": "Fees for stock offerings and other possible corporate deals.",
+     "find": "fees for financial transactions, such as secondary public offering expenses",
+     "signals": []
+    }
+   ]
+  },
+  {
+   "label": "Tax agreement remeasurement",
+   "values": [
+    3193,
+    998,
+    -11
+   ],
+   "passages": []
+  },
+  {
+   "label": "Goodwill and asset write-downs",
+   "values": [
+    16750,
+    62551,
+    32718
+   ],
+   "passages": [
+    {
+     "where": "Discussion of results",
+     "says": "Write-downs of brands and other assets, including BFT, Lindora and the CycleBar trademark. No cash goes out for these, though they happened in all three years.",
+     "find": "Impairment of goodwill and other assets was $32.7 million",
+     "signals": [
+      "accounting",
+      "documented"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Selling and closing brands",
+   "values": [
+    0,
+    1820,
+    5570
+   ],
+   "passages": [
+    {
+     "where": "How the company defines adjusted EBITDA",
+     "says": "Unpaid bills, inventory, loan guarantees and severance, less a $1.6M net gain on brands sold.",
+     "find": "represents net gain on divestiture of $1.6 million",
+     "signals": [
+      "documented"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Executive transition",
+   "values": [
+    0,
+    690,
+    7
+   ],
+   "passages": [
+    {
+     "where": "How the company defines adjusted EBITDA",
+     "says": "Recruiting, legal and other costs of changing the executive team.",
+     "find": "costs associated with the transition of our executive team",
+     "signals": []
+    }
+   ]
+  },
+  {
+   "label": "Rebranding",
+   "values": [
+    0,
+    331,
+    0
+   ],
+   "passages": []
+  },
+  {
+   "label": "Transformation consultants",
+   "values": [
+    0,
+    1287,
+    874
+   ],
+   "passages": [
+    {
+     "where": "How the company defines adjusted EBITDA",
+     "says": "Outside consultants working on strategy and cost savings.",
+     "find": "transformation initiative costs (primarily consisting of",
+     "signals": []
+    }
+   ]
+  },
+  {
+   "label": "Contract settlement",
+   "values": [
+    0,
+    1170,
+    0
+   ],
+   "passages": []
+  },
+  {
+   "label": "Other income",
+   "values": [
+    0,
+    0,
+    -1096
+   ],
+   "passages": [
+    {
+     "where": "How the company defines adjusted EBITDA",
+     "says": "Royalties from brands the company has sold.",
+     "find": "other income (consisting of royalties received from divested brands)",
+     "signals": []
+    }
+   ]
+  },
+  {
+   "label": "Loss on paying off old debt",
+   "values": [
+    0,
+    0,
+    27327
+   ],
+   "passages": [
+    {
+     "where": "Discussion of results",
+     "says": "A one-time loss from refinancing. There was none in 2024.",
+     "find": "Loss on debt extinguishment consists of",
+     "signals": [
+      "accounting",
+      "documented"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Restructuring",
+   "values": [
+    15700,
+    26287,
+    3979
+   ],
+   "passages": [
+    {
+     "where": "Restructuring plan",
+     "says": "The plan started in 2023 and was meant to end in 2025. Lease talks now run through 2026, with $7.4M to $11.0M more in charges expected.",
+     "find": "the ultimate timing of the completion of our restructuring plan",
+     "signals": [
+      "continues",
+      "documented"
+     ]
+    }
+   ]
+  }
+ ]
+}

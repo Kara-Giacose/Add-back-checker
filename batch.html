@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deals checked</title><style>/*BASE*/
+.deal{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 32px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.deal b{font-size:21px;text-decoration:underline;text-underline-offset:4px}.deal p{color:var(--soft)}.deal svg{width:100%;height:96px}.bad{padding:20px 0}
+@media(max-width:640px){.deal{grid-template-columns:minmax(0,1fr)}}</style></head><body>
+<header class="sign"><div class="wrap"><h1 id="h"></h1><p style="margin-top:14px;max-width:62ch">Each road starts at what the seller claims and narrows to what the document backs up. The deals that lose the most come first.</p></div></header>
+<main class="wrap" id="m"></main><script type="application/json" id="data">/*DATA*/</script><script>{
+const D=JSON.parse(document.getElementById('data').textContent),NS='http://www.w3.org/2000/svg',M=document.getElementById('m');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},$m=x=>'$'+(Math.round(x/1e4)/100).toFixed(2)+'M';
+document.getElementById('h').textContent=D.deals.length+(D.deals.length==1?' deal checked':' deals checked');
+for(const d of D.deals){const a=el('a','deal');a.href=d.href;const t=el('div');t.append(el('b','',d.company),el('p','',$m(d.claimed)+' claimed'),el('p','',$m(d.backed)+' backed up'));
+ const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 700 96');s.setAttribute('preserveAspectRatio','none');const p=(q,f)=>{const e=document.createElementNS(NS,'path');e.setAttribute('d',q);e.setAttribute('fill',f);s.append(e)};
+ let h=84,x=60;const k=84/d.claimed,n=Math.max(d.losses.length,1),w=560/n;let path='M0 6H'+x;for(const l of d.losses){const t=l.amount*k,y=6+84-h;p(`M${x} ${y}H${x+w}V${y+t}H${x}Z`,l.verdict=='unproven'?'var(--yellow)':'var(--red)');h-=t;path+=`V${y+t}H${x+w}`;x+=w}
+ p(path+'H700V90H0Z','var(--road)');a.append(t,s);M.append(a)}
+for(const f of D.failed){const r=el('div','bad');r.append(el('b','',f.file+' was not checked. '),f.reason);M.append(r)}
+}</script></body></html>

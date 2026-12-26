@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>/*TITLE*/</title>
+<meta name="claude:search" content="Add-back check of a company's adjusted earnings, drawn as a road that narrows wherever an adjustment fails. Each stop shows a road sign, the reason, and a link to the highlighted source page. Readers can change the price multiple and count items back in.">
+<style>/*BASE*/</style></head><body>
+<style>
+.co{font-size:18px;margin-bottom:14px}.price{margin-top:18px;font-size:19px;max-width:62ch}
+.price input{width:4.2em;height:44px;font-size:19px;font-weight:700;text-align:center;border:2px solid #fff;border-radius:6px;background:transparent;color:#fff}
+</style>
+<header class="sign"><div class="wrap">
+<p class="co" id="co"></p><h1 id="h1"></h1>
+<p class="price" id="about" hidden></p><p class="price" id="pricing"><label for="mult">At a price of</label> <input id="mult" type="number" min="1" max="50" step="0.5" inputmode="decimal"> <label for="mult">times earnings,</label> <span id="gap"></span></p>
+</div></header>
+<style>
+main{position:relative;--rw:236px;--sx:calc(var(--rw) + 64px)}
+#road{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.leg{padding:44px 0 6px var(--sx);font-size:25px;line-height:1.2;font-weight:700}
+.stop{position:relative;padding:20px 0 30px calc(var(--sx) + 92px)}
+.stop>svg{position:absolute;left:var(--sx);top:20px;width:68px;height:68px}
+.top{display:flex;gap:4px 20px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+.top h3{font-size:22px;line-height:1.25;font-weight:700}.amt{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.why{margin-top:4px;max-width:62ch}.off .v{color:var(--redtext)}.unproven .v,.partly .v{color:var(--yellowtext)}.holds .v{color:var(--greentext)}.v{font-weight:700}
+.quote{margin:12px 0 0;max-width:62ch;color:var(--soft)}
+.src{border:0;background:none;padding:10px 0;margin:-10px 0;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}a.src{white-space:normal;padding:0;margin:0}
+.checks{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}
+.checks li{display:flex;gap:7px;align-items:center}.checks svg{width:16px;height:16px;flex:none}
+.act{display:inline-flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-size:15px;margin-top:6px}.act input{width:20px;height:20px;accent-color:var(--sign)}
+@media(max-width:640px){main{--rw:58px;--sx:calc(var(--rw) + 16px)}.stop{padding-left:calc(var(--sx) + 0px)}.stop>svg{width:44px;height:44px}.stop .top{padding-left:54px;min-height:46px}.leg{font-size:21px;padding-top:30px}.top h3,.amt{font-size:18px}.why{margin-top:8px}}
+</style>
+<main class="wrap"><svg id="road" aria-hidden="true"></svg><div id="stops"></div></main>
+<style>
+.end{padding-block:36px 44px}.end h2{font-size:clamp(26px,3.6vw,36px);line-height:1.12;font-weight:700;max-width:26ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:36px 56px;padding-block:40px 24px}
+.cols h2{font-size:22px;margin-bottom:10px}.cols li{margin-bottom:10px}.cols ol{padding-left:1.3em;margin:0}.cols ul{padding:0;margin:0;list-style:none}
+.btn{min-height:44px;padding:8px 18px;border:2px solid var(--sign);border-radius:6px;background:var(--sign);color:#fff;font-weight:700;cursor:pointer;margin-top:8px}
+.foot{border-top:1px solid var(--line);padding-block:18px 40px;color:var(--soft);font-size:15px;max-width:none}
+dialog{width:min(860px,calc(100vw - 24px));max-height:92vh;border:0;border-radius:8px;padding:0;background:var(--ground);color:var(--ink)}dialog::backdrop{background:rgba(10,14,12,.7)}
+.bar{position:sticky;top:0;z-index:1;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 18px;background:var(--sign);color:#fff}
+.bar button{min-height:44px;padding:0 16px;border:2px solid #fff;border-radius:6px;background:none;cursor:pointer;font-weight:700}
+.pg{position:relative;background:#fff}.pg img{display:block;width:100%}.pg i{position:absolute;background:rgba(255,194,14,.42);mix-blend-mode:multiply}
+</style>
+<section class="sign end"><div class="wrap"><h2 id="end"></h2></div></section>
+<div class="wrap"><div class="cols">
+<section id="asks"><h2>Send these to the seller</h2><ol id="asklist"></ol><button class="btn" id="copy">Copy questions</button></section>
+<section><h2>The same four questions, every time</h2><ul>
+<li><b>Has it already happened?</b> Plans and expected savings don't count yet.</li>
+<li><b>Is it really over?</b> A cost that keeps going is still a cost.</li>
+<li><b>Is it a one-off?</b> Costs that repeat every year are normal costs. The SEC takes a similar view of <a href="https://www.sec.gov/divisions/corpfin/non-gaap-financial-measures" target="_blank" rel="noopener">recurring expenses in adjusted earnings</a> (questions 100.01 and 102.03). Its rules cover public companies, so they're a yardstick here.</li>
+<li><b>Is there paperwork?</b> The document should point to an invoice, contract or agreement.</li></ul>
+<p>One “no” and it comes off. One “unknown” and it waits for proof.</p></section></div>
+<p class="foot" id="foot"></p></div>
+<dialog id="dlg" aria-labelledby="dt"><div class="bar"><b id="dt"></b><span><a id="pdf" hidden target="_blank" rel="noopener">Open the PDF</a> <button id="x">Close</button></span></div><div class="pg" id="pg"></div></dialog>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>{
+const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const s=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
+const $m=x=>{const a=Math.abs(x)+1e-6,m=x<0?'-':'';return m+(a>=999500?'$'+(a>=1e9?Math.round(a/1e6):a>=1e7?(Math.round(a/1e5)/10).toFixed(1):(Math.round(a/1e4)/100).toFixed(2))+'M':a>=1000?'$'+Math.round(a/1e3)+'K':'$'+Math.round(a))};
+const items=D.items.filter(i=>i.amount!==0),counted=new Set();let mult=D.multiple;
+const lost=i=>counted.has(i)?0:i.amount-i.kept,backed=()=>D.claimed-items.reduce((t,i)=>t+lost(i),0);
+const LEGS={off:'Comes off',unproven:'Waiting for proof',partly:'Part of it holds up',holds:'Holds up'};
+const icon=v=>{const g=s('svg',{viewBox:'0 0 68 68','aria-hidden':'true'});
+ if(v=='off'){g.append(s('path',{d:'M21 2h26l19 19v26L47 66H21L2 47V21z',fill:'#fff'}),s('path',{d:'M22.300 5h23.400L63 22.300v23.400L45.700 63H22.300L5 45.700V22.300z',fill:'#b3202a'}),s('path',{d:'M23 23l22 22M45 23L23 45',stroke:'#fff','stroke-width':7}))}
+ else if(v=='holds')g.append(s('rect',{x:3,y:3,width:62,height:62,rx:8,fill:'#00623f'}),s('rect',{x:7,y:7,width:54,height:54,rx:5,fill:'none',stroke:'#fff','stroke-width':2.500}),s('path',{d:'M20 35l10 10 19-22',fill:'none',stroke:'#fff','stroke-width':7}));
+ else{g.append(s('rect',{x:11,y:11,width:46,height:46,rx:5,fill:'#ffc20e',transform:'rotate(45 34 34)'}),s('rect',{x:14.500,y:14.500,width:39,height:39,rx:3,fill:'none',stroke:'#1b1f1e','stroke-width':2.200,transform:'rotate(45 34 34)'}));
+  g.append(s('text',{x:34,y:v=='partly'?44:46,'text-anchor':'middle','font-size':v=='partly'?28:36,'font-weight':800,fill:'#1b1f1e'},v=='partly'?'½':'?'))}return g};
+const mark=r=>{const g=s('svg',{viewBox:'0 0 16 16',role:'img','aria-label':r});g.append(s('circle',{cx:8,cy:8,r:8,fill:r=='pass'?'#00623f':r=='fail'?'#b3202a':'#ffc20e'}),r=='unknown'?s('text',{x:8,y:12.500,'text-anchor':'middle','font-size':12,'font-weight':800,fill:'#1b1f1e'},'?'):s('path',{d:r=='pass'?'M4.500 8.300l2.500 2.500 4.500-5':'M5 5l6 6M11 5l-6 6',fill:'none',stroke:'#fff','stroke-width':2}));return g};
+const link=(i,c,t)=>{const b=el('button','src',t||'See page '+c.page);b.onclick=()=>show(i,c);return b};
+const out=(u,t)=>{const a=el('a','src',t);a.href=u;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',t+' (opens the SEC filing)');return a};
+function show(i,c){$('dt').textContent=i.label+', page '+c.page;const p=$('pg');p.replaceChildren();const im=el('img');im.src=D.pages[c.page];im.alt='Page '+c.page+' of the seller’s document. Highlighted: '+c.quote;p.append(im);
+ for(const[x,y,w,h]of c.boxes){const m=el('i');m.style.cssText=`left:${x-.4}%;top:${y-.25}%;width:${w+.8}%;height:${h+.5}%`;p.append(m)}
+ $('pdf').hidden=!D.pdf;if(D.pdf)$('pdf').href=D.pdf+'#page='+c.page;$('dlg').showModal();$('dlg').scrollTop=0}
+$('x').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
+const stops=[];let leg;
+for(const i of items){const same=i.verdict;if(same!==leg){leg=same;$('stops').append(el('h2','leg',LEGS[same]))}
+ const d=el('article','stop '+same),t=el('div','top');d.append(icon(same));t.append(el('h3','',i.label),el('span','amt',$m(i.amount)));d.append(t);
+ const w=el('p','why'),vt=same=='partly'?`${$m(i.kept)} of ${$m(i.amount)} counts. `:'';if(vt)w.append(el('span','v',vt));w.append(i.reason);d.append(w);
+ for(const e of i.evidence){if(e.url){const q=el('p','quote',e.says+' ');q.append(out(e.url,e.where));d.append(q);continue}const q=el('p','quote','“'+e.quote+'” ');q.append(link(i,e));d.append(q)}
+ if(!i.evidence.length){const q=el('p','quote','It appears only in the earnings table. ');q.append(i.row.url?out(i.row.url,'Earnings table'):link(i,i.row));d.append(q)}
+ if(i.checks.length){const u=el('ul','checks');for(const c of i.checks){const l=el('li');l.append(mark(c.result),c.question);l.title=c.note;u.append(l)}d.append(u)}
+ if(i.kept<i.amount){const l=el('label','act'),c=el('input');c.type='checkbox';c.id='count-'+stops.length;c.onchange=()=>{c.checked?counted.add(i):counted.delete(i);update()};l.append(c,D.filing?'Count it anyway':'The seller proved it, count it');d.append(l)}
+ $('stops').append(d);stops.push({i,d})}
+function draw(){const R=$('road'),M=R.parentNode,W=M.clientWidth,H=M.clientHeight,cs=getComputedStyle(M),x0=parseFloat(cs.paddingLeft),rw=innerWidth<=640?58:236,big=rw>100,top=Math.max(D.claimed,1),k=rw/top;
+ R.setAttribute('viewBox',`0 0 ${W} ${H}`);R.replaceChildren();let w=D.claimed*k,left=D.claimed,right=[[w,0]],marks=[[0,left]];const ramps=[],posts=[];
+ for(const{i,d}of stops){const g=d.querySelector('svg').getBoundingClientRect(),m=M.getBoundingClientRect(),y=g.top-m.top+g.height/2,sx=g.left-m.left+g.width/2,l=lost(i);
+  if(l>0){const t=Math.max(l*k,big?4:2),y0=y-(big?62:34),x=x0+w,n=w-l*k,c=i.verdict=='unproven'?'var(--yellow)':'var(--red)';
+   ramps.push(s('path',{d:`M${x-t} ${y0}C${x-t} ${y+t/2} ${x-t+14} ${y+t/2} ${sx} ${y+t/2}V${y-t/2}C${x+16} ${y-t/2} ${x} ${y-t/2} ${x} ${y0}Z`,fill:c}));right.push([w,y0],[n,y0]);w=n;left-=l;marks.push([y0,left])}
+  else posts.push(s('path',{d:`M${x0+w} ${y}H${sx}`,stroke:i.verdict=='partly'||counted.has(i)?'var(--yellow)':'var(--sign)','stroke-width':big?5:3}))}
+ right.push([w,H]);R.append(...posts,s('path',{d:`M${x0} 0`+right.map(([a,y])=>`L${x0+a} ${y}`).join('')+`L${x0} ${H}Z`,fill:'var(--road)'}),...ramps);
+ const mid=x0+w/2;R.append(s('path',{d:`M${mid} 0V${H}`,stroke:'#fff','stroke-width':big?5:2,'stroke-dasharray':big?'30 26':'14 12'}));
+ const gaps=[[big?46:26,D.claimed]];marks.slice(1).forEach(([y,v])=>{const yy=y+(big?104:70);if(yy-gaps.at(-1)[0]>(big?80:60)&&yy<H-20)gaps.push([yy,v])});
+ for(const[y,v]of gaps){const f=Math.min(big?34:14,w/4.200);if(f<10)continue;R.append(s('rect',{x:x0+1,y:y-f,width:Math.max(w-2,0),height:f*1.500,fill:'var(--road)'}),s('text',{x:mid,y,'text-anchor':'middle','font-size':f,'font-weight':700,fill:'#fff'},$m(v)))}}
+function update(){const b=backed(),g=(D.claimed-b)*mult;$('h1').textContent=D.filing?`${D.company} reports adjusted earnings of ${$m(D.claimed)}. ${$m(b)} passes every check.`:g>0?`The seller says earnings are ${$m(D.claimed)}. The document backs up ${$m(b)}.`:`The document backs up the full ${$m(D.claimed)} the seller claims.`;
+ $('gap').textContent=g>0?`that is a ${$m(g)} difference in price.`:'there is no difference in price.';
+ $('end').textContent=D.filing?`${$m(b)} of ${$m(D.claimed)} passes every check.`:`Backed up so far: ${$m(b)} in earnings, or ${$m(b*mult)} at ${mult} times.`;
+ const L=$('asklist');L.replaceChildren();for(const i of items)if(i.ask&&!counted.has(i)){const l=el('li');l.append(el('b','',i.label+'. '),i.ask);L.append(l)}$('asks').hidden=!L.children.length;draw()}
+$('co').textContent=D.company+', '+D.years.at(-1);$('mult').value=mult;$('mult').oninput=e=>{const v=+e.target.value;if(v>0&&v<=100){mult=v;update()}};
+$('copy').onclick=async()=>{const t=[...$('asklist').children].map((l,n)=>`${n+1}. ${l.textContent}`).join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent='Select the list to copy it'}setTimeout(()=>$('copy').textContent='Copy questions',2500)};
+if(D.filing){$('pricing').hidden=true;$('about').hidden=false;$('about').textContent=D.about||'';$('asks').querySelector('h2').textContent='Questions to ask the company'}
+if(D.more){const a=el('a','',D.more[0]);a.href=D.more[1];$('foot').before(a)}
+$('foot').textContent=D.filing?`Based on ${D.company}’s ${D.filing}. ${Math.abs(D.gap)<1?'The add-backs sum exactly to the total the company reports.':'The add-backs do not sum to the reported total.'} Descriptions are paraphrased; each link opens the passage in the filing. “Comes off” means an item failed this tool’s test. It doesn’t mean the company did anything wrong: public companies may report adjusted earnings, and this filing explains the adjustments. Not investment advice.`:(D.note?D.note+' ':'')+`Checked ${D.file} (${D.page_count} pages). ${Math.abs(D.gap)<1?'The table adds up to the seller’s stated total.':'The table does not add up to the seller’s stated '+$m(D.stated)+': it is off by '+$m(D.gap)+'.'} ${D.ai?`Read by AI; ${D.rejected_quotes} quotes were discarded because they weren’t on the page.`:'Read with built-in rules, which can miss unusual wording.'} A first pass for a person to review, not investment advice.`;
+update();const ro=new ResizeObserver(draw);ro.observe($('stops'));document.fonts?.ready.then(draw);
+}</script></body></html>
